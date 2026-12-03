@@ -7,15 +7,14 @@
 | Campo | Detalle |
 | :--- | :--- |
 | **Universidad** | Universidad Continental |
-| **Facultad / Escuela** | Ingeniería de Sistemas e Informática *(verificar denominación exacta)* |
-| **Asignatura** | Construcción de Software — Evaluación Final |
+| **Curso / Asignatura** | Construcción de Software — Evaluación Final |
+| **NRC** | 36866 |
+| **Docente** | Waldyr Fredy Cerron Valverde |
+| **Estudiante** | Ronald Junior Sánchez Baldeon |
+| **Correo institucional** | `46797116@continental.edu.pe` |
 | **Título del proyecto** | Sistema Web de Registro de Pedidos y Gestión de Cocina (`restaurante-web`) |
-| **Estudiante** | `[POR COMPLETAR: Apellidos y Nombres]` |
-| **Código / Correo institucional** | `46797116@continental.edu.pe` |
-| **Docente** | `[POR COMPLETAR: Nombre del docente]` |
-| **NRC / Sección** | `[POR COMPLETAR]` |
 | **Repositorio remoto** | https://github.com/46797116-ship-it/restaurante-web |
-| **Fecha de entrega** | Diciembre de 2026 |
+| **Lugar y año** | Huancayo, 2026 |
 
 ---
 
