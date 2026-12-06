@@ -4,84 +4,90 @@
 - **Estudiante**: Ronald Junior Sánchez Baldeon  
 - **Docente**: Waldyr Fredy Cerron Valverde  
 
-Este paquete contiene el código fuente del **Sistema Web de Registro de Pedidos y Gestión de Cocina**, desarrollado con **Java 17**, **Spring Boot 3.4.5** y **Thymeleaf**, con almacenamiento en memoria (sin requerir base de datos externa).
+Este paquete contiene el código fuente del **Sistema Web de Registro de Pedidos y Gestión de Cocina**, desarrollado con **Java 17**, **Spring Boot 3.4.5**, **Maven** y **Thymeleaf**, con almacenamiento en memoria (sin requerir base de datos externa).
 
 ---
 
-## 1. Requisitos únicos en Windows
+## 1. Requisitos previos en Windows
 
-1. Tener instalado **Java JDK 17 o superior** (por ejemplo JDK 17 o JDK 21).  
-   Puede comprobarlo abriendo **PowerShell** o **Símbolo del sistema (CMD)** y ejecutando:
-   ```powershell
-   java -version
-   ```
-   *(Si `mvnw.cmd` solicitara la variable `JAVA_HOME`, asegúrese de que apunte a la carpeta de su JDK, por ejemplo `C:\Program Files\Eclipse Adoptium\jdk-21...` o `C:\Program Files\Java\jdk-17...`).*
-2. **Conexión a Internet en la primera ejecución**: no necesita instalar Maven manualmente; el proyecto incluye **Maven Wrapper (`mvnw.cmd`)**, que descargará automáticamente Maven y las librerías de Spring Boot la primera vez.
+1. **Java JDK 17 o superior** instalado (por ejemplo JDK 17 o JDK 21).
+2. **Conexión a Internet en la primera ejecución** para que Maven descargue automáticamente las dependencias de Spring Boot y JUnit 5.
 
 ---
 
-## 2. Cómo abrir y ejecutar la aplicación paso a paso
+## 2. Opción A: Abrir y ejecutar en IntelliJ IDEA Community (Recomendado)
 
-### Paso 1: Descomprimir y abrir terminal en la carpeta del proyecto
-1. Extraiga el archivo `Restaurante_Web_Final.zip` en cualquier ubicación de su equipo.
-2. Ingrese a la carpeta extraída `restaurante-web` (donde se encuentran `pom.xml` y `mvnw.cmd`) y abra allí **PowerShell** o **CMD**.
+1. Extraiga el archivo `Restaurante_Web_Final.zip` en su computadora.
+2. En **IntelliJ IDEA Community**, vaya al menú **`File → Open...`**.
+3. Navegue hasta la carpeta extraída **`restaurante-web`**, seleccione directamente el archivo **`pom.xml`** y haga clic en **`OK`** → **`Open as Project`** *(y `Trust Project` si se solicita)*.
+   > **Importante**: Seleccione `restaurante-web\pom.xml` (o la carpeta `restaurante-web` donde está `pom.xml`), **no** una carpeta superior contenedora. Así IntelliJ importará automáticamente Maven, marcará `src/main/java` como *Sources Root* y `src/test/java` como *Test Sources Root*, y habilitará el botón verde **Run (`▶`)**.
+4. Verifique el JDK si IntelliJ lo solicita:
+   - En **`File → Project Structure... → Project`**, confirme que **SDK** sea **JDK 17 o superior** (ej. 17 o 21) y **Language level** esté en **`17`**.
+5. Espere unos segundos a que finalice la barra inferior de *Importing Maven project / Indexing*.
+6. En el panel izquierdo (*Project*), abra la clase principal:  
+   `src/main/java/restaurante/app/RestauranteWebApplication.java`
+7. Haga clic en el **botón verde `▶` (Run `'RestauranteWebApplication.main()'`)** ubicado junto a `public static void main(String[] args)`.
+8. Cuando en la consola inferior aparezca `Started RestauranteWebApplication`, abra en su navegador:
+   - **Registro de Pedidos (Salón)**: http://localhost:8080/pedidos
+   - **Gestión de Cocina**: http://localhost:8080/cocina
 
-### Paso 2: Iniciar el servidor web
-En **PowerShell**, ejecute:
-```powershell
-.\mvnw.cmd spring-boot:run
-```
-*(Si utiliza **CMD** clásico, escriba `mvnw.cmd spring-boot:run`. Si prefiere abrir el proyecto en un IDE como IntelliJ IDEA, NetBeans, Eclipse o VS Code, puede ejecutar directamente la clase principal **`restaurante.app.RestauranteWebApplication`** ubicada en `src/main/java/restaurante/app/RestauranteWebApplication.java`).*
-
-Espere unos segundos hasta ver en consola el mensaje:
-`Started RestauranteWebApplication in ... seconds`
-
-### Paso 3: Probar en el navegador
-Abra su navegador web e ingrese a:
-- **Registro de Pedidos (Salón)**: http://localhost:8080/pedidos
-- **Gestión de Cocina**: http://localhost:8080/cocina
-
-> **Nota sobre los datos**: Al trabajar con un repositorio en memoria, los pedidos se conservan mientras la aplicación esté encendida y se reinician al detener el servidor.
-
-### Paso 4: Detener la aplicación
-Presione **`Ctrl + C`** en la ventana de la terminal cuando termine la revisión.
+*(Para ejecutar las 10 pruebas JUnit 5 desde IntelliJ: haga clic derecho sobre la carpeta `src/test/java` → **`Run 'All Tests'`**).*
 
 ---
 
-## 3. ¿Qué hacer si el puerto `8080` ya está ocupado en su PC?
+## 3. Opción B: Ejecutar desde Terminal (PowerShell o CMD) con Maven Wrapper
 
-Por defecto, Spring Boot utiliza el puerto **`8080`**. Si otro programa en su computadora ya usa ese puerto (aparecerá el aviso `Port 8080 was already in use`), puede iniciarlo en cualquier otro puerto libre (por ejemplo **`8085`**) con un solo comando:
+Si prefiere ejecutarlo sin abrir un IDE (tampoco requiere tener Maven instalado globalmente):
+
+1. Abra **PowerShell** o **CMD** dentro de la carpeta `restaurante-web` (donde se encuentran `pom.xml` y `mvnw.cmd`).
+2. Inicie el servidor ejecutando:
+   - En **PowerShell**:
+     ```powershell
+     .\mvnw.cmd spring-boot:run
+     ```
+   - En **CMD**:
+     ```cmd
+     mvnw.cmd spring-boot:run
+     ```
+3. Ingrese en su navegador a **http://localhost:8080/pedidos** y **http://localhost:8080/cocina**.
+4. Para detener el servidor, presione **`Ctrl + C`** en la terminal.
+
+---
+
+## 4. ¿Qué hacer si el puerto `8080` ya está ocupado en su PC?
+
+Por defecto el servidor usa el puerto **`8080`**. Si otro servicio en su computadora ocupa ese puerto (`Port 8080 was already in use`), puede cambiarlo a otro puerto libre (por ejemplo **`8085`**):
 
 - **En PowerShell**:
   ```powershell
   $env:PORT=8085; .\mvnw.cmd spring-boot:run
   ```
-- **En Símbolo del sistema (CMD)**:
+- **En CMD**:
   ```cmd
   set PORT=8085 && mvnw.cmd spring-boot:run
   ```
+- **En IntelliJ IDEA** *(solo si `8080` estuviera ocupado)*: agregue `server.port=8085` en `src/main/resources/application.properties` o defina la variable de entorno `PORT=8085` en *Run/Debug Configurations*.
 
 Luego abra en su navegador: **http://localhost:8085/pedidos**
 
 ---
 
-## 4. Cómo ejecutar las 10 pruebas unitarias y de controladores (JUnit 5)
-
-Para comprobar automáticamente las validaciones, el cálculo de importes y el flujo de cocina:
+## 5. Ejecución de las 10 pruebas automatizadas (JUnit 5) por consola
 
 ```powershell
 .\mvnw.cmd clean test
 ```
 
-Resultado esperado al finalizar:
+Resultado esperado:
 `Tests run: 10, Failures: 0, Errors: 0, Skipped: 0 — BUILD SUCCESS`
 
 ---
 
-## 5. Archivos principales incluidos en esta entrega
+## 6. Estructura principal incluida en esta entrega
 
-- `src/main/java/restaurante/app/RestauranteWebApplication.java`: Clase principal de arranque de Spring Boot (`restaurante.app.RestauranteWebApplication`).
-- `src/main/`: Código fuente Java organizado en capas (`modelo`, `repositorio`, `servicio`, `controlador`) y vistas HTML/CSS con Thymeleaf (`pedidos.html`, `cocina.html`).
-- `src/test/`: Suite de 10 pruebas automatizadas con JUnit 5 (`PedidoServiceTest` y `RestauranteControladoresTest`).
-- `docs/INFORME_TECNICO.md`: Informe técnico de referencia del proyecto.
-- `README.md`: Documentación general del repositorio.
+- `pom.xml`, `mvnw`, `mvnw.cmd` y `.mvn/`: Configuración de Maven (Java 17) y Maven Wrapper.
+- `src/main/java/restaurante/app/RestauranteWebApplication.java`: Clase principal de ejecución (`main`).
+- `src/main/java/restaurante/`: Paquetes `modelo`, `repositorio`, `servicio` y `controlador`.
+- `src/main/resources/`: Configuración `application.properties`, estilos `estilos.css` y vistas Thymeleaf (`pedidos.html`, `cocina.html`).
+- `src/test/java/restaurante/`: 10 pruebas con JUnit 5 (`PedidoServiceTest` y `RestauranteControladoresTest`).
+- `docs/INFORME_TECNICO.md` y `README.md`: Documentación técnica y general del proyecto.
