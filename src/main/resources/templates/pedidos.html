@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Pedidos | Restaurante Sabor Continental</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<header class="encabezado">
+    <div class="encabezado-contenido">
+        <div>
+            <h1 class="marca-titulo">Restaurante Sabor Continental</h1>
+            <p class="marca-subtitulo">Sistema Web de Registro de Pedidos y Gestión de Cocina</p>
+        </div>
+        <nav class="navegacion" aria-label="Navegación principal">
+            <a th:href="@{/pedidos}" class="nav-enlace" aria-current="page">Registro de Pedidos</a>
+            <a th:href="@{/cocina}" class="nav-enlace">
+                Gestión de Cocina
+                <span class="contador-nav" th:text="${cantidadPendientes}">0</span>
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main class="contenedor-principal">
+    <div th:if="${mensajeExito}" class="alerta alerta-exito" role="status" th:text="${mensajeExito}"></div>
+
+    <section class="resumen-grid" aria-label="Indicadores de operación">
+        <div class="tarjeta-resumen">
+            <span class="resumen-etiqueta">Pedidos registrados</span>
+            <span class="resumen-valor" th:text="${#lists.size(pedidos)}">0</span>
+        </div>
+        <div class="tarjeta-resumen">
+            <span class="resumen-etiqueta">Platos pendientes en cocina</span>
+            <span class="resumen-valor" th:text="${cantidadPendientes}">0</span>
+        </div>
+        <div class="tarjeta-resumen">
+            <span class="resumen-etiqueta">Importe total acumulado</span>
+            <span class="resumen-valor" th:text="'S/ ' + ${importeTotalGeneral}">S/ 0.00</span>
+        </div>
+    </section>
+
+    <div class="layout-pedidos">
+        <section class="panel" aria-labelledby="titulo-formulario">
+            <h2 id="titulo-formulario" class="panel-titulo">Nuevo Pedido</h2>
+            <p class="panel-descripcion">Complete los datos de la mesa y el plato para enviarlo a cocina.</p>
+
+            <form id="form-pedido" th:action="@{/pedidos}" th:object="${pedidoForm}" method="post" novalidate>
+                <div class="campo-grupo">
+                    <label for="selectorCarta">Carta rápida (opcional)</label>
+                    <select id="selectorCarta" aria-describedby="ayuda-carta">
+                        <option value="">-- Elegir plato sugerido --</option>
+                        <option th:each="item : ${cartaSugerida}"
+                                th:value="${item.nombre}"
+                                th:attr="data-precio=${item.precioUnitario}"
+                                th:text="${item.nombre + ' — S/ ' + item.precioUnitario}">
+                        </option>
+                    </select>
+                    <span id="ayuda-carta" class="texto-ayuda">Al elegir un plato se autocompleta su nombre y precio unitario.</span>
+                </div>
+
+                <div class="campo-fila">
+                    <div class="campo-grupo">
+                        <label for="numeroMesa">Mesa (1 - 50) <span class="requerido" aria-hidden="true">*</span></label>
+                        <input type="number"
+                               id="numeroMesa"
+                               th:field="*{numeroMesa}"
+                               min="1"
+                               max="50"
+                               inputmode="numeric"
+                               required
+                               th:attr="aria-invalid=${#fields.hasErrors('numeroMesa')}, aria-describedby=${#fields.hasErrors('numeroMesa') ? 'err-mesa' : null}">
+                        <span id="err-mesa" class="mensaje-error" th:if="${#fields.hasErrors('numeroMesa')}" th:errors="*{numeroMesa}"></span>
+                    </div>
+
+                    <div class="campo-grupo">
+                        <label for="cantidad">Cantidad <span class="requerido" aria-hidden="true">*</span></label>
+                        <input type="number"
+                               id="cantidad"
+                               th:field="*{cantidad}"
+                               min="1"
+                               max="50"
+                               inputmode="numeric"
+                               required
+                               th:attr="aria-invalid=${#fields.hasErrors('cantidad')}, aria-describedby=${#fields.hasErrors('cantidad') ? 'err-cantidad' : null}">
+                        <span id="err-cantidad" class="mensaje-error" th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+                    </div>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="plato">Plato <span class="requerido" aria-hidden="true">*</span></label>
+                    <input type="text"
+                           id="plato"
+                           th:field="*{plato}"
+                           maxlength="80"
+                           required
+                           th:attr="aria-invalid=${#fields.hasErrors('plato')}, aria-describedby=${#fields.hasErrors('plato') ? 'err-plato' : null}">
+                    <span id="err-plato" class="mensaje-error" th:if="${#fields.hasErrors('plato')}" th:errors="*{plato}"></span>
+                </div>
+
+                <div class="campo-grupo">
+                    <label for="precioUnitario">Precio unitario (S/) <span class="requerido" aria-hidden="true">*</span></label>
+                    <input type="number"
+                           id="precioUnitario"
+                           th:field="*{precioUnitario}"
+                           min="0.50"
+                           step="0.50"
+                           inputmode="decimal"
+                           required
+                           th:attr="aria-invalid=${#fields.hasErrors('precioUnitario')}, aria-describedby=${#fields.hasErrors('precioUnitario') ? 'err-precio' : null}">
+                    <span id="err-precio" class="mensaje-error" th:if="${#fields.hasErrors('precioUnitario')}" th:errors="*{precioUnitario}"></span>
+                </div>
+
+                <div class="caja-importe">
+                    <span>Importe total del pedido:</span>
+                    <output id="importeCalculado" for="cantidad precioUnitario" class="caja-importe-valor">S/ 0.00</output>
+                </div>
+
+                <button type="submit" id="btn-registrar" class="btn btn-primario">Registrar pedido</button>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="titulo-listado">
+            <h2 id="titulo-listado" class="panel-titulo">Pedidos Registrados</h2>
+            <p class="panel-descripcion">Seguimiento en tiempo real del importe y estado de preparación de cada pedido.</p>
+
+            <div th:if="${#lists.isEmpty(pedidos)}" class="estado-vacio">
+                Aún no se han registrado pedidos en la sesión actual. Utilice el formulario para registrar el primero.
+            </div>
+
+            <div th:unless="${#lists.isEmpty(pedidos)}"
+                 tabindex="0"
+                 role="region"
+                 aria-labelledby="caption-pedidos"
+                 class="table-wrapper">
+                <table class="tabla-pedidos">
+                    <caption id="caption-pedidos">Listado general de pedidos registrados</caption>
+                    <thead>
+                    <tr>
+                        <th scope="col"># Pedido</th>
+                        <th scope="col">Mesa</th>
+                        <th scope="col">Plato</th>
+                        <th scope="col">Cant.</th>
+                        <th scope="col">P. Unit.</th>
+                        <th scope="col">Importe Total</th>
+                        <th scope="col">Estado</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="pedido : ${pedidos}">
+                        <th scope="row" th:text="'#' + ${pedido.id}">#1</th>
+                        <td th:text="'Mesa ' + ${pedido.numeroMesa}">Mesa 1</td>
+                        <td th:text="${pedido.plato}">Lomo Saltado</td>
+                        <td th:text="${pedido.cantidad}">2</td>
+                        <td th:text="'S/ ' + ${pedido.precioUnitario}">S/ 32.00</td>
+                        <td><strong th:text="'S/ ' + ${pedido.importeTotal}">S/ 64.00</strong></td>
+                        <td>
+                            <span th:if="${pedido.estado.name() == 'PENDIENTE'}"
+                                  class="etiqueta-estado estado-pendiente">⏳ PENDIENTE</span>
+                            <span th:if="${pedido.estado.name() == 'LISTO'}"
+                                  class="etiqueta-estado estado-listo">✓ LISTO</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    (function () {
+        const selectorCarta = document.getElementById('selectorCarta');
+        const inputPlato = document.getElementById('plato');
+        const inputPrecio = document.getElementById('precioUnitario');
+        const inputCantidad = document.getElementById('cantidad');
+        const outputImporte = document.getElementById('importeCalculado');
+        const formPedido = document.getElementById('form-pedido');
+        const btnRegistrar = document.getElementById('btn-registrar');
+
+        function actualizarImporte() {
+            const cantidad = parseFloat(inputCantidad.value);
+            const precio = parseFloat(inputPrecio.value);
+            if (!Number.isNaN(cantidad) && cantidad > 0 && !Number.isNaN(precio) && precio > 0) {
+                const total = (cantidad * precio).toFixed(2);
+                outputImporte.textContent = 'S/ ' + total;
+            } else {
+                outputImporte.textContent = 'S/ 0.00';
+            }
+        }
+
+        if (selectorCarta) {
+            selectorCarta.addEventListener('change', function () {
+                const opcion = selectorCarta.options[selectorCarta.selectedIndex];
+                if (opcion && opcion.value) {
+                    inputPlato.value = opcion.value;
+                    inputPrecio.value = opcion.getAttribute('data-precio') || '';
+                    actualizarImporte();
+                }
+            });
+        }
+
+        if (inputCantidad && inputPrecio) {
+            inputCantidad.addEventListener('input', actualizarImporte);
+            inputPrecio.addEventListener('input', actualizarImporte);
+            actualizarImporte();
+        }
+
+        const primerInvalido = document.querySelector('[aria-invalid="true"]');
+        if (primerInvalido) {
+            primerInvalido.focus();
+        }
+
+        if (formPedido && btnRegistrar) {
+            formPedido.addEventListener('submit', function () {
+                btnRegistrar.disabled = true;
+            });
+        }
+    })();
+</script>
+</body>
+</html>
