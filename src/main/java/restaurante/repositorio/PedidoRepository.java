@@ -1,7 +1,7 @@
-package pe.edu.continental.restaurante.repositorio;
+package restaurante.repositorio;
 
-import pe.edu.continental.restaurante.modelo.EstadoPedido;
-import pe.edu.continental.restaurante.modelo.Pedido;
+import restaurante.modelo.EstadoPedido;
+import restaurante.modelo.Pedido;
 
 import java.util.List;
 import java.util.Optional;

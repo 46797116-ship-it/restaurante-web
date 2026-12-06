@@ -1,9 +1,9 @@
-package pe.edu.continental.restaurante;
+package restaurante.app;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "restaurante")
 public class RestauranteWebApplication {
 
     public static void main(String[] args) {

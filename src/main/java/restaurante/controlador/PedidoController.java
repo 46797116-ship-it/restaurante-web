@@ -1,4 +1,4 @@
-package pe.edu.continental.restaurante.controlador;
+package restaurante.controlador;
 
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -8,9 +8,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import pe.edu.continental.restaurante.modelo.Pedido;
-import pe.edu.continental.restaurante.modelo.PedidoForm;
-import pe.edu.continental.restaurante.servicio.PedidoService;
+import restaurante.modelo.Pedido;
+import restaurante.modelo.PedidoForm;
+import restaurante.servicio.PedidoService;
 
 @Controller
 public class PedidoController {

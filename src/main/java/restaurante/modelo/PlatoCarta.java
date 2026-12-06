@@ -1,4 +1,4 @@
-package pe.edu.continental.restaurante.modelo;
+package restaurante.modelo;
 
 import java.math.BigDecimal;
 
