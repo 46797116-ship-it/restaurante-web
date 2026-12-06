@@ -1,4 +1,4 @@
-package pe.edu.continental.restaurante;
+package restaurante;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

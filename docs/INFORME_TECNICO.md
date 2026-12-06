@@ -30,7 +30,7 @@ La solución fue construida con **Java 17**, **Spring Boot 3.4.5**, **Maven** (m
 
 ### 3.1 Arquitectura por capas
 
-El sistema aplica el patrón arquitectónico **MVC (Modelo-Vista-Controlador)** complementado con separación de responsabilidades en cuatro paquetes principales dentro de `pe.edu.continental.restaurante`:
+El sistema aplica el patrón arquitectónico **MVC (Modelo-Vista-Controlador)** complementado con separación de responsabilidades en cuatro paquetes principales dentro de `restaurante`:
 
 1. **Capa de Modelo (`modelo`)**:
    - `Pedido`: entidad de dominio que encapsula identificador, número de mesa, nombre del plato, cantidad, precio unitario, cálculo exacto con `BigDecimal` del `importeTotal`, marca de tiempo (`fechaRegistro`) y transición controlada de estado mediante `marcarComoListo()`.

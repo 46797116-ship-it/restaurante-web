@@ -1,10 +1,10 @@
-package pe.edu.continental.restaurante.servicio;
+package restaurante.servicio;
 
 import org.springframework.stereotype.Service;
-import pe.edu.continental.restaurante.modelo.EstadoPedido;
-import pe.edu.continental.restaurante.modelo.Pedido;
-import pe.edu.continental.restaurante.modelo.PlatoCarta;
-import pe.edu.continental.restaurante.repositorio.PedidoRepository;
+import restaurante.modelo.EstadoPedido;
+import restaurante.modelo.Pedido;
+import restaurante.modelo.PlatoCarta;
+import restaurante.repositorio.PedidoRepository;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

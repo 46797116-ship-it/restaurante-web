@@ -1,4 +1,4 @@
-package pe.edu.continental.restaurante.modelo;
+package restaurante.modelo;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Max;

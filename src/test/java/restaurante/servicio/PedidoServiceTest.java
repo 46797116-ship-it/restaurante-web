@@ -1,12 +1,12 @@
-package pe.edu.continental.restaurante.servicio;
+package restaurante.servicio;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import pe.edu.continental.restaurante.modelo.EstadoPedido;
-import pe.edu.continental.restaurante.modelo.Pedido;
-import pe.edu.continental.restaurante.repositorio.EnMemoriaPedidoRepository;
-import pe.edu.continental.restaurante.repositorio.PedidoRepository;
+import restaurante.modelo.EstadoPedido;
+import restaurante.modelo.Pedido;
+import restaurante.repositorio.EnMemoriaPedidoRepository;
+import restaurante.repositorio.PedidoRepository;
 
 import java.math.BigDecimal;
 import java.util.List;

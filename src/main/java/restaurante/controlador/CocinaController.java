@@ -1,4 +1,4 @@
-package pe.edu.continental.restaurante.controlador;
+package restaurante.controlador;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -7,8 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import pe.edu.continental.restaurante.modelo.Pedido;
-import pe.edu.continental.restaurante.servicio.PedidoService;
+import restaurante.modelo.Pedido;
+import restaurante.servicio.PedidoService;
 
 import java.util.NoSuchElementException;
 

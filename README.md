@@ -28,7 +28,7 @@ restaurante-web/
 │   └── INFORME_TECNICO.md         # Informe técnico de referencia
 ├── src/
 │   ├── main/
-│   │   ├── java/pe/edu/continental/restaurante/
+│   │   ├── java/restaurante/
 │   │   │   ├── RestauranteWebApplication.java
 │   │   │   ├── controlador/
 │   │   │   │   ├── PedidoController.java
@@ -50,7 +50,7 @@ restaurante-web/
 │   │           ├── pedidos.html
 │   │           └── cocina.html
 │   └── test/
-│       └── java/pe/edu/continental/restaurante/
+│       └── java/restaurante/
 │           ├── controlador/RestauranteControladoresTest.java
 │           └── servicio/PedidoServiceTest.java
 ├── .gitignore
