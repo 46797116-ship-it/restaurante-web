@@ -54,7 +54,9 @@ restaurante-web/
 │       └── java/restaurante/
 │           ├── controlador/RestauranteControladoresTest.java
 │           └── servicio/PedidoServiceTest.java
+├── .dockerignore
 ├── .gitignore
+├── Dockerfile
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
