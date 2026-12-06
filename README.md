@@ -2,7 +2,7 @@
 
 Aplicación web desarrollada en **Java 17** con **Spring Boot 3**, **Thymeleaf**, **HTML5** y **CSS3** para la Evaluación Final de la asignatura **Construcción de Software** (Universidad Continental).
 
-Permite gestionar de forma ágil y en memoria (sin base de datos externa) dos procesos esenciales de un restaurante:
+Permite gestionar en memoria (sin base de datos externa) dos procesos esenciales de un restaurante:
 1. **Registro de pedidos por mesa**: selección o ingreso de plato, cantidad, precio unitario, validación de datos y cálculo automático del importe total en soles (`S/`).
 2. **Gestión de cocina**: consulta de la cola de platos en estado `PENDIENTE` y cambio de estado a `LISTO` cuando finaliza su preparación.
 
@@ -15,7 +15,6 @@ Permite gestionar de forma ágil y en memoria (sin base de datos externa) dos pr
 - **Motor de plantillas**: Thymeleaf (`spring-boot-starter-thymeleaf`) + HTML5 semántico + CSS3 responsivo
 - **Construcción**: Apache Maven 3.9 (incluye Maven Wrapper `mvnw` / `mvnw.cmd`)
 - **Pruebas automatizadas**: JUnit 5 + Spring MockMvc (`spring-boot-starter-test`)
-- **Contenedores**: Docker Desktop (construcción multi-etapa con `maven:3.9.9-eclipse-temurin-17` y `eclipse-temurin:17-jre-jammy`)
 - **Control de versiones**: Git (`main` y `develop`) + GitHub
 
 ---
@@ -26,8 +25,7 @@ Permite gestionar de forma ágil y en memoria (sin base de datos externa) dos pr
 restaurante-web/
 ├── .mvn/wrapper/                  # Configuración de Maven Wrapper
 ├── docs/
-│   ├── INFORME_TECNICO.md         # Informe técnico de la Evaluación Final
-│   └── EVIDENCIAS_PENDIENTES.md   # Lista de capturas requeridas para la entrega
+│   └── INFORME_TECNICO.md         # Informe técnico de referencia
 ├── src/
 │   ├── main/
 │   │   ├── java/pe/edu/continental/restaurante/
@@ -55,13 +53,12 @@ restaurante-web/
 │       └── java/pe/edu/continental/restaurante/
 │           ├── controlador/RestauranteControladoresTest.java
 │           └── servicio/PedidoServiceTest.java
-├── .dockerignore
 ├── .gitignore
-├── Dockerfile
 ├── mvnw
 ├── mvnw.cmd
 ├── pom.xml
-└── README.md
+├── README.md
+└── README_ENTREGA.md
 ```
 
 ---
@@ -70,7 +67,7 @@ restaurante-web/
 
 ### Requisitos previos
 - **JDK 17** o superior instalado (`java -version`).
-- **Maven 3.9+** o utilizar directamente el **Maven Wrapper** incluido (`.\mvnw.cmd` en Windows / `./mvnw` en Linux y macOS).
+- Utilizar directamente el **Maven Wrapper** incluido (`.\mvnw.cmd` en Windows / `./mvnw` en Linux y macOS), sin necesidad de instalar Maven por separado.
 
 ### Iniciar la aplicación en Windows (PowerShell)
 
@@ -79,9 +76,9 @@ cd D:\ProyectoRestaurante\restaurante-web
 .\mvnw.cmd spring-boot:run
 ```
 
-> **Nota sobre el puerto**: Por defecto la aplicación inicia en `http://localhost:8080`. Si el puerto `8080` está ocupado por otro servicio en tu equipo, puedes definir otro puerto mediante la variable `PORT`:
+> **Nota sobre el puerto**: Por defecto la aplicación inicia en `http://localhost:8080`. Si el puerto `8080` está ocupado en el equipo, se puede definir otro puerto libre con la variable `PORT`:
 > ```powershell
-> $env:PORT=8086; .\mvnw.cmd spring-boot:run
+> $env:PORT=8085; .\mvnw.cmd spring-boot:run
 > ```
 
 Rutas principales en el navegador:
@@ -92,56 +89,13 @@ Rutas principales en el navegador:
 
 ## Ejecución de pruebas unitarias (JUnit 5)
 
-Para ejecutar toda la batería de pruebas unitarias y de controladores:
+Para ejecutar las 10 pruebas automatizadas del proyecto:
 
 ```powershell
 cd D:\ProyectoRestaurante\restaurante-web
-.\mvnw.cmd test
+.\mvnw.cmd clean test
 ```
 
-Si cuentas con Maven instalado localmente (por ejemplo en `C:\apache-maven-3.9.15-bin\apache-maven-3.9.15\bin\mvn.cmd`):
-
-```powershell
-& "C:\apache-maven-3.9.15-bin\apache-maven-3.9.15\bin\mvn.cmd" test
-```
-
-Pruebas incluidas (10 pruebas en total):
-- `PedidoServiceTest` (7 pruebas unitarias): cálculo de importe total, estado inicial `PENDIENTE`, validaciones de mesa, plato, cantidad y precio, filtrado de pendientes, cambio a `LISTO`, manejo de ID inexistente y suma general de ventas.
+Pruebas incluidas:
+- `PedidoServiceTest` (7 pruebas unitarias): cálculo de importe total, estado inicial `PENDIENTE`, validaciones de mesa, plato, cantidad y precio, filtrado de pendientes, cambio a `LISTO`, manejo de ID inexistente y suma general de importes.
 - `RestauranteControladoresTest` (3 pruebas MVC): carga de vista `/pedidos`, flujo completo HTTP `POST /pedidos` → `GET /cocina` → `POST /cocina/{id}/listo`, y validación de errores del formulario.
-
----
-
-## Construcción y ejecución con Docker
-
-### 1. Construir la imagen local
-
-```powershell
-cd D:\ProyectoRestaurante\restaurante-web
-docker build -t restaurante-web:1.0.0 .
-```
-
-### 2. Ejecutar el contenedor publicando el puerto 8080
-
-Si el puerto `8080` del equipo anfitrión está libre:
-
-```powershell
-docker run -d --name restaurante-web -p 8080:8080 restaurante-web:1.0.0
-```
-
-Acceso en navegador: `http://localhost:8080/pedidos`
-
-Si el puerto `8080` del host ya está ocupado por otro contenedor local, publica hacia otro puerto libre del host (por ejemplo `8085:8080`):
-
-```powershell
-docker run -d --name restaurante-web -p 8085:8080 restaurante-web:1.0.0
-```
-
-Acceso en navegador: `http://localhost:8085/pedidos`
-
-### 3. Consultar logs y detener el contenedor
-
-```powershell
-docker logs restaurante-web
-docker stop restaurante-web
-docker rm restaurante-web
-```
