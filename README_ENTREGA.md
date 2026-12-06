@@ -31,7 +31,7 @@ En **PowerShell**, ejecute:
 ```powershell
 .\mvnw.cmd spring-boot:run
 ```
-*(Si utiliza **CMD** clásico, escriba `mvnw.cmd spring-boot:run`).*
+*(Si utiliza **CMD** clásico, escriba `mvnw.cmd spring-boot:run`. Si prefiere abrir el proyecto en un IDE como IntelliJ IDEA, NetBeans, Eclipse o VS Code, puede ejecutar directamente la clase principal **`restaurante.app.RestauranteWebApplication`** ubicada en `src/main/java/restaurante/app/RestauranteWebApplication.java`).*
 
 Espere unos segundos hasta ver en consola el mensaje:
 `Started RestauranteWebApplication in ... seconds`
@@ -80,7 +80,8 @@ Resultado esperado al finalizar:
 
 ## 5. Archivos principales incluidos en esta entrega
 
-- `src/main/`: Código fuente Java en capas (`modelo`, `repositorio`, `servicio`, `controlador`) y vistas HTML/CSS con Thymeleaf (`pedidos.html`, `cocina.html`).
+- `src/main/java/restaurante/app/RestauranteWebApplication.java`: Clase principal de arranque de Spring Boot (`restaurante.app.RestauranteWebApplication`).
+- `src/main/`: Código fuente Java organizado en capas (`modelo`, `repositorio`, `servicio`, `controlador`) y vistas HTML/CSS con Thymeleaf (`pedidos.html`, `cocina.html`).
 - `src/test/`: Suite de 10 pruebas automatizadas con JUnit 5 (`PedidoServiceTest` y `RestauranteControladoresTest`).
 - `docs/INFORME_TECNICO.md`: Informe técnico de referencia del proyecto.
 - `README.md`: Documentación general del repositorio.

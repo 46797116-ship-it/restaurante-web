@@ -29,7 +29,8 @@ restaurante-web/
 ├── src/
 │   ├── main/
 │   │   ├── java/restaurante/
-│   │   │   ├── RestauranteWebApplication.java
+│   │   │   ├── app/
+│   │   │   │   └── RestauranteWebApplication.java
 │   │   │   ├── controlador/
 │   │   │   │   ├── PedidoController.java
 │   │   │   │   └── CocinaController.java
@@ -69,12 +70,15 @@ restaurante-web/
 - **JDK 17** o superior instalado (`java -version`).
 - Utilizar directamente el **Maven Wrapper** incluido (`.\mvnw.cmd` en Windows / `./mvnw` en Linux y macOS), sin necesidad de instalar Maven por separado.
 
-### Iniciar la aplicación en Windows (PowerShell)
+### Iniciar la aplicación en Windows (PowerShell o desde un IDE)
 
+- **Desde PowerShell con Maven Wrapper**:
 ```powershell
 cd D:\ProyectoRestaurante\restaurante-web
 .\mvnw.cmd spring-boot:run
 ```
+
+- **Desde cualquier IDE Java**: ejecutar el método `main` de la clase principal `restaurante.app.RestauranteWebApplication` (`src/main/java/restaurante/app/RestauranteWebApplication.java`).
 
 > **Nota sobre el puerto**: Por defecto la aplicación inicia en `http://localhost:8080`. Si el puerto `8080` está ocupado en el equipo, se puede definir otro puerto libre con la variable `PORT`:
 > ```powershell
