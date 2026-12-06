@@ -15,7 +15,9 @@ Este paquete contiene el código fuente del **Sistema Web de Registro de Pedidos
 
 ---
 
-## 2. Opción A: Abrir y ejecutar en IntelliJ IDEA Community (Recomendado)
+## 2. Opción A (Principal): Abrir y ejecutar en IntelliJ IDEA Community
+
+> **Nota para el docente**: Ejecutar directamente desde **IntelliJ IDEA Community** (o con Maven Wrapper) es la **opción principal y más directa**; no es necesario utilizar Docker, el cual se incluye únicamente como alternativa opcional para cumplir con la rúbrica.
 
 1. Extraiga el archivo `Restaurante_Web_Final.zip` en su computadora.
 2. En **IntelliJ IDEA Community**, vaya al menú **`File → Open...`**.
@@ -83,11 +85,30 @@ Resultado esperado:
 
 ---
 
-## 6. Estructura principal incluida en esta entrega
+## 6. Opción C (Alternativa opcional): Ejecución con Docker
+
+El proyecto incluye un `Dockerfile` multi-etapa funcional (Maven + Java 17 → JRE 17). Su uso es completamente **opcional** si ya lo ejecuta desde IntelliJ IDEA o Maven Wrapper:
+
+```powershell
+docker build -t restaurante-web:1.0.0 .
+docker run -d --name restaurante-web -p 8085:8080 restaurante-web:1.0.0
+```
+Acceso en navegador: **http://localhost:8085/pedidos** *(o publique `-p 8080:8080` si el puerto `8080` está libre)*.
+
+Para detener y eliminar el contenedor de prueba:
+```powershell
+docker stop restaurante-web
+docker rm restaurante-web
+```
+
+---
+
+## 7. Estructura principal incluida en esta entrega
 
 - `pom.xml`, `mvnw`, `mvnw.cmd` y `.mvn/`: Configuración de Maven (Java 17) y Maven Wrapper.
 - `src/main/java/restaurante/app/RestauranteWebApplication.java`: Clase principal de ejecución (`main`).
 - `src/main/java/restaurante/`: Paquetes `modelo`, `repositorio`, `servicio` y `controlador`.
 - `src/main/resources/`: Configuración `application.properties`, estilos `estilos.css` y vistas Thymeleaf (`pedidos.html`, `cocina.html`).
 - `src/test/java/restaurante/`: 10 pruebas con JUnit 5 (`PedidoServiceTest` y `RestauranteControladoresTest`).
+- `Dockerfile` y `.dockerignore`: Configuración multi-etapa para ejecución opcional en contenedor.
 - `docs/INFORME_TECNICO.md` y `README.md`: Documentación técnica y general del proyecto.
